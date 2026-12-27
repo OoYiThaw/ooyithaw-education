@@ -18,6 +18,31 @@
       padding: 24px 20px;
       border-bottom: 1px solid #eee;
     }
+      .brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+
+.brand h1 {
+  color: #2463c5;
+  margin: 0;
+  font-size: 25px;
+}
+
+.brand p {
+  color: #718096;
+  margin: 6px 0 0;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+    }
     header h1 {
       color: #2463c5;
       margin: 0;
@@ -58,9 +83,14 @@
 </head>
 <body>
   <header>
-    <h1>OoYiThaw</h1>
-    <p>EDUCATION • LEARN • GROW</p>
-  </header>
+  <div class="brand">
+    <img src="logo.png" alt="OoYiThaw Logo" class="brand-logo">
+    <div>
+      <h1>OoYiThaw</h1>
+      <p>EDUCATION · LEARN · GROW</p>
+    </div>
+  </div>
+    </header>
 
   <main>
     <section class="welcome">

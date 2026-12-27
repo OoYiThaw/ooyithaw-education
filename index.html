@@ -6,123 +6,200 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 <title>OoYiThaw Education</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f9fc;color:#202b3c}
-header{background:white;padding:18px 20px;border-bottom:1px solid #eee}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-logo{width:65px;height:65px;object-fit:contain}
-.brand h1{color:#2463c5;margin:0;font-size:24px}
-.brand p{color:#718096;margin:5px 0 0;font-size:11px;letter-spacing:2px}
-main{padding:20px;max-width:800px;margin:auto}
-.welcome{background:#eaf2ff;padding:24px;border-radius:18px;margin-bottom:24px}
-.welcome h2{color:#245bb0;margin-top:0}
-.section-title{margin:26px 0 14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:white;padding:20px 12px;border-radius:16px;text-align:center;border:1px solid #e9edf5;box-shadow:0 3px 12px #00000008;text-decoration:none;color:#202b3c;display:block}
-.card:active{background:#eef4ff}
-.card span{font-size:32px}
-.card h3{font-size:16px}
-.card p{color:#8993a3;font-size:12px}
-.panel{background:white;padding:20px;border-radius:16px;margin-top:18px;border:1px solid #e9edf5}
-.panel h2{color:#245bb0}
-button{border:0;border-radius:10px;background:#2463c5;color:white;padding:12px 18px;font-size:15px;cursor:pointer;margin:5px}
-button:hover{background:#174c9e}
-.answer{display:block;width:100%;text-align:left;background:#eef4ff;color:#202b3c}
-#feedback{font-weight:bold;margin-top:12px}
-footer{text-align:center;padding:30px 10px;color:#8993a3;font-size:13px}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#315efb;--dark:#172033;--muted:#687386;--bg:#f5f7fb}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--dark);line-height:1.6}
+header{background:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0000000a}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{width:48px;height:48px;object-fit:contain;border-radius:12px}
+.brand h1{font-size:21px}
+.brand p{font-size:10px;color:var(--muted);letter-spacing:2px}
+button{cursor:pointer;border:0;font:inherit}
+.menu-btn{background:#eef2ff;color:var(--blue);padding:9px 13px;border-radius:10px}
+nav{display:none;background:white;padding:12px 5%;gap:8px;flex-wrap:wrap}
+nav.show{display:flex}
+nav button{background:#f1f4fa;padding:9px 13px;border-radius:9px;color:var(--dark)}
+nav button:hover,.active{background:var(--blue)!important;color:white!important}
+main{max-width:1050px;margin:auto;padding:25px 18px 50px}
+.hero{background:linear-gradient(120deg,#eaf0ff,#fff);padding:35px 25px;border-radius:20px;margin-bottom:25px}
+.hero h2{font-size:30px;margin-bottom:8px}
+.hero p{color:var(--muted)}
+.primary{background:var(--blue);color:white;padding:11px 18px;border-radius:10px;margin-top:15px}
+.section-title{font-size:22px;margin:25px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:white;border:1px solid #e8ebf2;border-radius:16px;padding:20px;cursor:pointer;text-align:left;width:100%;color:var(--dark);transition:.2s}
+.card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.card .emoji{font-size:30px}
+.card h3{margin:7px 0 3px}
+.card p{font-size:13px;color:var(--muted)}
+.panel{display:none;background:white;padding:24px;border-radius:18px;margin-top:20px}
+.panel.show{display:block}
+.panel h2{margin-bottom:8px}
+.topic{padding:15px 0;border-bottom:1px solid #edf0f5}
+.topic:last-child{border:0}
+.topic h3{font-size:16px}
+.topic p{color:var(--muted);font-size:14px;margin-top:4px}
+.back{background:#eef2ff;color:var(--blue);padding:8px 13px;border-radius:9px;margin-bottom:15px}
+.search{width:100%;padding:13px;border:1px solid #dce1eb;border-radius:11px;margin:12px 0;font-size:15px}
+.option{display:block;width:100%;text-align:left;background:#f2f4f8;padding:12px;border-radius:9px;margin:8px 0}
+.option:hover{background:#e4eaff}
+.result{margin-top:12px;font-weight:bold}
+.stat{background:white;padding:17px;border-radius:14px;margin-top:18px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+@media(max-width:500px){.hero h2{font-size:25px}.grid{gap:10px}.card{padding:15px}.card h3{font-size:16px}}
 </style>
 </head>
+
 <body>
 <header>
-<div class="brand">
-<img src="logo.png" alt="OoYiThaw Logo" class="brand-logo">
-<div>
-<h1>OoYiThaw</h1>
-<p>EDUCATION · LEARN · GROW</p>
-</div>
-</div>
+ <div class="brand">
+  <img src="logo.png" alt="OoYiThaw Logo" class="brand-logo">
+  <div><h1>OoYiThaw</h1><p>EDUCATION · LEARN · GROW</p></div>
+ </div>
+ <button class="menu-btn" onclick="toggleMenu()">☰ Menu</button>
 </header>
 
+<nav id="navigation">
+ <button onclick="showPage('home')">Home</button>
+ <button onclick="showPage('english')">English</button>
+ <button onclick="showPage('math')">Mathematics</button>
+ <button onclick="showPage('physics')">Physics</button>
+ <button onclick="showPage('chemistry')">Chemistry</button>
+ <button onclick="showPage('quiz')">Quiz Center</button>
+</nav>
+
 <main>
-<section class="welcome">
-<h2>Welcome to OoYiThaw!</h2>
-<p>Learn something new every day.</p>
-<p>Your personal learning space.</p>
+<div id="home" class="page">
+ <section class="hero">
+  <h2>Welcome to OoYiThaw Education</h2>
+  <p>Learn something new every day. Build your knowledge step by step.</p>
+  <button class="primary" onclick="showPage('english')">Start Learning →</button>
+ </section>
+
+ <h2 class="section-title">Explore Subjects</h2>
+ <input class="search" id="search" placeholder="Search subjects..." oninput="searchSubjects()">
+ <div class="grid" id="subjectGrid">
+  <button class="card" data-name="english" onclick="showPage('english')"><span class="emoji">📘</span><h3>English</h3><p>Grammar · Vocabulary · Writing</p></button>
+  <button class="card" data-name="mathematics" onclick="showPage('math')"><span class="emoji">📐</span><h3>Mathematics</h3><p>Numbers · Algebra · Geometry</p></button>
+  <button class="card" data-name="physics" onclick="showPage('physics')"><span class="emoji">⚡</span><h3>Physics</h3><p>Motion · Energy · Electricity</p></button>
+  <button class="card" data-name="chemistry" onclick="showPage('chemistry')"><span class="emoji">🧪</span><h3>Chemistry</h3><p>Atoms · Elements · Reactions</p></button>
+  <button class="card" data-name="quiz" onclick="showPage('quiz')"><span class="emoji">📝</span><h3>Quiz Center</h3><p>Test your knowledge</p></button>
+ </div>
+ <div class="stat">📊 Quiz attempts: <strong id="attempts">0</strong></div>
+</div>
+
+<section id="english" class="page panel">
+ <button class="back" onclick="showPage('home')">← Home</button>
+ <h2>📘 English</h2>
+ <p>Learn English step by step.</p>
+ <div class="topic"><h3>1. Parts of Speech</h3><p>Noun, Pronoun, Verb, Adjective, Adverb, Preposition, Conjunction and Interjection.</p></div>
+ <div class="topic"><h3>2. Tenses</h3><p>Present, Past and Future Tenses.</p></div>
+ <div class="topic"><h3>3. Active and Passive Voice</h3><p>Learn sentence transformations and their rules.</p></div>
+ <div class="topic"><h3>4. Direct and Indirect Speech</h3><p>Learn how to report statements and questions.</p></div>
+ <div class="topic"><h3>5. Vocabulary</h3><p>Learn new words, meanings and examples.</p></div>
+ <div class="topic"><h3>6. Essay Writing</h3><p>Introduction, body paragraphs and conclusion.</p></div>
 </section>
 
-<h2 class="section-title">📚 My Learning Subjects</h2>
-<section class="grid">
-<a class="card" href="#english">
-<span>📖</span><h3>English</h3><p>Grammar & Vocabulary</p>
-</a>
-<a class="card" href="#math">
-<span>🔢</span><h3>Mathematics</h3><p>Numbers & Formulas</p>
-</a>
-<a class="card" href="#physics">
-<span>⚛️</span><h3>Physics</h3><p>Understand Science</p>
-</a>
-<a class="card" href="#chemistry">
-<span>🧪</span><h3>Chemistry</h3><p>Discover Reactions</p>
-</a>
+<section id="math" class="page panel">
+ <button class="back" onclick="showPage('home')">← Home</button>
+ <h2>📐 Mathematics</h2>
+ <p>Understand mathematics from basic to advanced.</p>
+ <div class="topic"><h3>1. Number System</h3><p>Natural, whole, integer, rational and irrational numbers.</p></div>
+ <div class="topic"><h3>2. Algebra</h3><p>Expressions, equations and inequalities.</p></div>
+ <div class="topic"><h3>3. Functions</h3><p>Domain, range and graphs of functions.</p></div>
+ <div class="topic"><h3>4. Geometry</h3><p>Angles, triangles, circles and shapes.</p></div>
+ <div class="topic"><h3>5. Probability</h3><p>Sample spaces, events and probability rules.</p></div>
+ <div class="topic"><h3>6. Factorial</h3><p>Factorial notation and counting principles.</p></div>
 </section>
 
-<section class="panel" id="english">
-<h2>📖 English</h2>
-<p>Welcome to English learning.</p>
-<p>Topics: Grammar, Vocabulary, Essay Writing.</p>
+<section id="physics" class="page panel">
+ <button class="back" onclick="showPage('home')">← Home</button>
+ <h2>⚡ Physics</h2>
+ <p>Discover the laws of nature.</p>
+ <div class="topic"><h3>1. Measurement</h3><p>Physical quantities, SI units and instruments.</p></div>
+ <div class="topic"><h3>2. Motion</h3><p>Distance, displacement, speed and acceleration.</p></div>
+ <div class="topic"><h3>3. Force</h3><p>Newton's laws and applications.</p></div>
+ <div class="topic"><h3>4. Energy</h3><p>Work, energy and power.</p></div>
+ <div class="topic"><h3>5. Electricity</h3><p>Current, voltage and resistance.</p></div>
+ <div class="topic"><h3>6. Light</h3><p>Reflection and refraction.</p></div>
 </section>
 
-<section class="panel" id="math">
-<h2>🔢 Mathematics</h2>
-<p>Welcome to Mathematics learning.</p>
-<p>Topics: Algebra, Probability, Functions.</p>
+<section id="chemistry" class="page panel">
+ <button class="back" onclick="showPage('home')">← Home</button>
+ <h2>🧪 Chemistry</h2>
+ <p>Explore matter and chemical reactions.</p>
+ <div class="topic"><h3>1. Matter</h3><p>States and properties of matter.</p></div>
+ <div class="topic"><h3>2. Atoms</h3><p>Protons, neutrons and electrons.</p></div>
+ <div class="topic"><h3>3. Periodic Table</h3><p>Elements, groups and periods.</p></div>
+ <div class="topic"><h3>4. Chemical Bonding</h3><p>Ionic and covalent bonds.</p></div>
+ <div class="topic"><h3>5. Chemical Equations</h3><p>Reactants, products and balancing.</p></div>
+ <div class="topic"><h3>6. Acids and Bases</h3><p>Properties, indicators and pH.</p></div>
 </section>
 
-<section class="panel" id="physics">
-<h2>⚛️ Physics</h2>
-<p>Welcome to Physics learning.</p>
-<p>Topics: Motion, Light, Electricity.</p>
-</section>
-
-<section class="panel" id="chemistry">
-<h2>🧪 Chemistry</h2>
-<p>Welcome to Chemistry learning.</p>
-<p>Topics: Elements, Atoms, Chemical Reactions.</p>
-</section>
-
-<section class="panel" id="quiz">
-<h2>🧠 Quiz Center</h2>
-<p>What is the chemical symbol for water?</p>
-<button class="answer" onclick="checkAnswer('A')">A. CO₂</button>
-<button class="answer" onclick="checkAnswer('B')">B. H₂O</button>
-<button class="answer" onclick="checkAnswer('C')">C. O₂</button>
-<p id="feedback">Choose your answer.</p>
-</section>
-
-<section class="panel">
-<h2>📈 My Learning Progress</h2>
-<p id="progress">Quiz attempts: 0</p>
+<section id="quiz" class="page panel">
+ <button class="back" onclick="showPage('home')">← Home</button>
+ <h2>📝 Quiz Center</h2>
+ <p>Choose the correct answer.</p>
+ <div class="topic">
+  <h3>1. What is the chemical formula of water?</h3>
+  <button class="option" onclick="answer(this,false)">A. CO₂</button>
+  <button class="option" onclick="answer(this,true)">B. H₂O</button>
+  <button class="option" onclick="answer(this,false)">C. O₂</button>
+  <div class="result"></div>
+ </div>
+ <div class="topic">
+  <h3>2. What is 5 × 6?</h3>
+  <button class="option" onclick="answer(this,false)">A. 25</button>
+  <button class="option" onclick="answer(this,true)">B. 30</button>
+  <button class="option" onclick="answer(this,false)">C. 35</button>
+  <div class="result"></div>
+ </div>
+ <div class="topic">
+  <h3>3. Which word is a noun?</h3>
+  <button class="option" onclick="answer(this,true)">A. Teacher</button>
+  <button class="option" onclick="answer(this,false)">B. Quickly</button>
+  <button class="option" onclick="answer(this,false)">C. Beautiful</button>
+  <div class="result"></div>
+ </div>
 </section>
 </main>
 
-<footer>© 2026 OoYiThaw Education</footer>
+<footer>© 2026 OoYiThaw Education · Learn · Practice · Grow</footer>
 
 <script>
-let attempts=0;
-function checkAnswer(answer){
-attempts++;
-const feedback=document.getElementById("feedback");
-if(answer==="B"){
-feedback.textContent="Correct! Well done!";
-feedback.style.color="green";
-}else{
-feedback.textContent="Not quite. The correct answer is H₂O.";
-feedback.style.color="crimson";
+function toggleMenu(){
+ document.getElementById('navigation').classList.toggle('show');
 }
-document.getElementById("progress").textContent=
-"Quiz attempts: "+attempts;
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+ const page=document.getElementById(id);
+ if(page){page.style.display='block';}
+ document.getElementById('navigation').classList.remove('show');
+ window.scrollTo({top:0,behavior:'smooth'});
 }
+function searchSubjects(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('#subjectGrid .card').forEach(card=>{
+  card.style.display=card.dataset.name.includes(q)?'block':'none';
+ });
+}
+let attempts=Number(localStorage.getItem('ooyithawAttempts')||0);
+document.getElementById('attempts').textContent=attempts;
+function answer(button,correct){
+ const topic=button.closest('.topic');
+ if(topic.dataset.done==='yes')return;
+ topic.dataset.done='yes';
+ const result=topic.querySelector('.result');
+ result.textContent=correct?'✓ Correct! Well done.':'✗ Not quite. Try the next question.';
+ result.style.color=correct?'#16834b':'#d43c3c';
+ topic.querySelectorAll('.option').forEach(b=>b.disabled=true);
+ attempts++;
+ localStorage.setItem('ooyithawAttempts',attempts);
+ document.getElementById('attempts').textContent=attempts;
+}
+showPage('home');
 </script>
 </body>
 </html>

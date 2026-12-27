@@ -50,6 +50,11 @@ main{max-width:1050px;margin:auto;padding:25px 18px 50px}
 footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
 @media(max-width:500px){.hero h2{font-size:25px}.grid{gap:10px}.card{padding:15px}.card h3{font-size:16px}}
 </style>
+ 
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 </head>
 
 <body>
@@ -201,5 +206,16 @@ function answer(button,correct){
 }
 showPage('home');
 </script>
+ 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("OoYiThaw App Ready"))
+      .catch((error) => console.error("Service Worker Error:", error));
+  });
+}
+</script>
+
 </body>
 </html>

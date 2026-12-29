@@ -12,106 +12,90 @@ header{padding:20px;background:#111a2b;border-bottom:1px solid #26334a}
 header h2{margin:0;color:#8ab4ff}
 header p{margin:7px 0 0;color:#9aa9c2;font-size:13px}
 main{padding:20px;max-width:1000px;margin:auto}
-.welcome{padding:24px;background:linear-gradient(135deg,#172b4d,#101827);border:1px solid #30486e;border-radius:16px}
+.welcome,.section{padding:24px;background:#111a2b;border:1px solid #30486e;border-radius:16px;margin-top:20px}
 .welcome h1{margin:0 0 8px;font-size:25px}
-.welcome p{color:#a9bad5;margin:0}
+.welcome p,.notice{color:#a9bad5;line-height:1.7}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-top:22px}
 .card{background:#111a2b;border:1px solid #263650;border-radius:14px;padding:20px;min-height:120px}
-.card .symbol{font-size:27px}
+.symbol{font-size:27px}
 .card h3{margin:12px 0 5px;font-size:16px}
 .card p{margin:0;color:#91a3bf;font-size:12px}
-.section{margin-top:25px;padding:20px;background:#111a2b;border:1px solid #263650;border-radius:14px}
-.section h2{margin-top:0}
-.notice{color:#9fb1ce;font-size:14px;line-height:1.7}
 button{background:#e05252;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}
+#status{padding:18px;margin-top:20px;background:#252b3b;border-radius:12px;line-height:1.7;overflow-wrap:anywhere}
 footer{text-align:center;padding:30px;color:#72819b;font-size:12px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 
 <header>
-  <h2>OoYiThaw PRO</h2>
-  <p>Administrator Control Center</p>
+<h2>OoYiThaw PRO</h2>
+<p>Administrator Control Center</p>
 </header>
 
 <main>
-  <div class="welcome">
-    <h1>Admin Dashboard</h1>
-    <p>Welcome to OoYiThaw PRO Management System.</p>
-  </div>
+<div id="status">Checking administrator account...</div>
 
-  <div class="grid">
-    <div class="card">
-      <div class="symbol">👨‍🎓</div>
-      <h3>Students</h3>
-      <p>Student Management</p>
-    </div>
+<div id="dashboard" hidden>
+<div class="welcome">
+<h1>Admin Dashboard</h1>
+<p>Welcome to OoYiThaw PRO Management System.</p>
+</div>
 
-    <div class="card">
-      <div class="symbol">📚</div>
-      <h3>Subjects</h3>
-      <p>Manage Subjects</p>
-    </div>
+<div class="grid">
+<div class="card"><div class="symbol">👨‍🎓</div><h3>Students</h3><p>Student Management</p></div>
+<div class="card"><div class="symbol">📚</div><h3>Subjects</h3><p>Manage Subjects</p></div>
+<div class="card"><div class="symbol">📝</div><h3>Lessons</h3><p>Manage Lessons</p></div>
+<div class="card"><div class="symbol">🧠</div><h3>Quizzes</h3><p>Manage Quizzes</p></div>
+<div class="card"><div class="symbol">📊</div><h3>Results</h3><p>Student Results</p></div>
+</div>
 
-    <div class="card">
-      <div class="symbol">📝</div>
-      <h3>Lessons</h3>
-      <p>Manage Lessons</p>
-    </div>
+<div class="section">
+<h2>Management Center</h2>
+<p class="notice">Your administrator workspace is ready.</p>
+</div>
 
-    <div class="card">
-      <div class="symbol">🧠</div>
-      <h3>Quizzes</h3>
-      <p>Manage Quizzes</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">📊</div>
-      <h3>Results</h3>
-      <p>Student Results</p>
-    </div>
-  </div>
-
-  <div class="section">
-    <h2>Management Center</h2>
-    <p class="notice">
-      Your administrator workspace is ready.
-      Subject, lesson, quiz and student management
-      functions will be connected in the next steps.
-    </p>
-  </div>
-
-  <div class="section">
-    <h2>Account</h2>
-    <button id="logoutBtn">Logout</button>
-  </div>
+<div class="section">
+<h2>Account</h2>
+<button id="logoutBtn">Logout</button>
+</div>
+</div>
 </main>
 
 <footer>© 2026 OoYiThaw PRO</footer>
 
 <script type="module">
-import { auth } from "./firebase-config.js";
-import { logoutUser } from "./auth.js";
-import { doc, getDoc } from
-"https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { watchAuthState, logoutUser } from "./auth.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { db } from "./firebase-config.js";
 
-auth.onAuthStateChanged(async user => {
+const statusBox = document.getElementById("status");
+const dashboard = document.getElementById("dashboard");
+
+watchAuthState(async user => {
   if (!user) {
-    location.replace("./login.html");
+    statusBox.textContent = "Not logged in. Please open Login Page.";
     return;
   }
+
+  statusBox.textContent = "Signed in. Checking admin permission...";
 
   try {
     const adminDoc = await getDoc(doc(db, "admins", user.uid));
 
     if (!adminDoc.exists()) {
-      location.replace("./index.html");
+      statusBox.textContent =
+        "Admin document not found for this account. Please check the admins Document ID.";
       return;
     }
+
+    statusBox.textContent = "Admin verified successfully.";
+    dashboard.hidden = false;
+
   } catch (error) {
-    alert("Admin verification failed. Please login again.");
-    location.replace("./login.html");
+    console.error(error);
+    statusBox.textContent =
+      "Firebase verification error: " + error.code + " — " + error.message;
   }
 });
 

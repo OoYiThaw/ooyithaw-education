@@ -5,75 +5,241 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1c">
+
 <title>OoYiThaw PRO | Student Dashboard</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;font-family:Arial,sans-serif;
- background:#080d1c;color:white;
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d1c;
+ color:white;
 }
+
 header{
- padding:20px;display:flex;align-items:center;
+ padding:20px;
+ display:flex;
+ align-items:center;
  justify-content:space-between;
  border-bottom:1px solid #263653;
 }
-.brand{font-size:21px;font-weight:bold;color:#91aaff}
-button{
- cursor:pointer;border:0;border-radius:9px;
- padding:11px 16px;font-weight:bold;
+
+.brand{
+ font-size:21px;
+ font-weight:bold;
+ color:#91aaff;
 }
-.logout{background:#253654;color:white;border:1px solid #41577b}
-main{max-width:1000px;margin:auto;padding:22px}
+
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:9px;
+ padding:11px 16px;
+ font-weight:bold;
+}
+
+button:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+}
+
+.logout{
+ background:#253654;
+ color:white;
+ border:1px solid #41577b;
+}
+
+main{
+ max-width:1000px;
+ margin:auto;
+ padding:22px;
+}
+
 .welcome{
  background:linear-gradient(135deg,#172c56,#273b75);
- padding:26px;border-radius:18px;margin-bottom:25px;
+ padding:26px;
+ border-radius:18px;
+ margin-bottom:25px;
 }
-.welcome h1{margin:0 0 10px;font-size:25px}
-.welcome p{color:#d1ddff;margin:0}
-.section-title{margin:25px 0 15px}
+
+.welcome h1{
+ margin:0 0 10px;
+ font-size:25px;
+}
+
+.welcome p{
+ color:#d1ddff;
+ margin:0;
+}
+
+.section-title{
+ margin:25px 0 15px;
+}
+
 .grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
  gap:14px;
 }
+
 .subject{
- background:#111c32;border:1px solid #293d60;
- border-radius:15px;padding:20px 15px;min-height:135px;
- color:white;text-decoration:none;display:flex;
- flex-direction:column;justify-content:center;gap:12px;
+ background:#111c32;
+ border:1px solid #293d60;
+ border-radius:15px;
+ padding:20px 15px;
+ min-height:135px;
+ color:white;
+ text-decoration:none;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ gap:12px;
 }
-.subject span{font-size:28px}
-.subject strong{font-size:16px}
-.subject small{color:#9aaccb}
+
+.subject span{
+ font-size:28px;
+}
+
+.subject strong{
+ font-size:16px;
+}
+
+.subject small{
+ color:#9aaccb;
+}
+
 .profile{
- background:#111c32;padding:20px;
- border:1px solid #293d60;border-radius:14px;
- margin-top:25px;color:#c5d2ed;
+ background:#111c32;
+ padding:20px;
+ border:1px solid #293d60;
+ border-radius:14px;
+ margin-top:25px;
+ color:#c5d2ed;
 }
-.profile h3{color:white;margin-top:0}
-.profile p{overflow-wrap:anywhere}
-.edit-btn{background:#344d7c;color:white;margin-top:8px}
-.save-btn{background:#526fe0;color:white;width:100%;margin-top:12px}
-.cancel-btn{background:#253654;color:white;margin-top:12px;width:100%}
-.form-group{margin:14px 0}
-.form-group label{display:block;margin-bottom:7px;color:#b8c8ed}
-.form-group input,.form-group textarea{
- width:100%;padding:12px;border-radius:9px;
- border:1px solid #405477;background:#091326;
- color:white;font-size:15px;
+
+.profile h3{
+ color:white;
+ margin-top:0;
 }
-.form-group textarea{min-height:85px;resize:vertical}
-#editPanel{margin-top:18px;border-top:1px solid #293d60;padding-top:15px}
-#status{font-size:13px;margin-top:12px}
-#loading{text-align:center;padding:100px 20px;color:#b8c8ed}
-footer{text-align:center;color:#7788a8;padding:35px 10px;font-size:12px}
-[hidden]{display:none!important}
+
+.profile p{
+ overflow-wrap:anywhere;
+}
+
+.profile-photo-area{
+ text-align:center;
+ padding:12px 0 20px;
+}
+
+#profilePhoto{
+ width:120px;
+ height:120px;
+ border-radius:50%;
+ object-fit:cover;
+ border:3px solid #526fe0;
+ background:#253654;
+ display:none;
+}
+
+.photo-placeholder{
+ width:120px;
+ height:120px;
+ border-radius:50%;
+ border:3px solid #526fe0;
+ background:#253654;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:auto;
+ font-size:42px;
+}
+
+#photoInput{
+ display:block;
+ width:100%;
+ max-width:300px;
+ margin:15px auto;
+ color:#c5d2ed;
+}
+
+.edit-btn{
+ background:#344d7c;
+ color:white;
+ margin-top:8px;
+}
+
+.save-btn{
+ background:#526fe0;
+ color:white;
+ width:100%;
+ margin-top:12px;
+}
+
+.cancel-btn{
+ background:#253654;
+ color:white;
+ margin-top:12px;
+ width:100%;
+}
+
+.form-group{
+ margin:14px 0;
+}
+
+.form-group label{
+ display:block;
+ margin-bottom:7px;
+ color:#b8c8ed;
+}
+
+.form-group input,
+.form-group textarea{
+ width:100%;
+ padding:12px;
+ border-radius:9px;
+ border:1px solid #405477;
+ background:#091326;
+ color:white;
+ font-size:15px;
+}
+
+.form-group textarea{
+ min-height:85px;
+ resize:vertical;
+}
+
+#editPanel{
+ margin-top:18px;
+ border-top:1px solid #293d60;
+ padding-top:15px;
+}
+
+#photoStatus,
+#status{
+ font-size:13px;
+ overflow-wrap:anywhere;
+}
+
+footer{
+ text-align:center;
+ color:#7788a8;
+ padding:35px 10px;
+ font-size:12px;
+}
+
+[hidden]{
+ display:none!important;
+}
 </style>
 </head>
 
 <body>
 
-<div id="loading">Checking your account...</div>
+<div id="loading">
+ Checking your account...
+</div>
 
 <div id="dashboard" hidden>
 
@@ -85,80 +251,148 @@ footer{text-align:center;color:#7788a8;padding:35px 10px;font-size:12px}
 <main>
 
 <section class="welcome">
- <div class="photo-area">
-  <img id="profilePhoto"
-       alt="Student Profile"
-       style="width:110px;height:110px;
-       border-radius:50%;object-fit:cover;
-       border:3px solid #526fe0;
-       background:#253654;">
-
-  <p>
-    <input type="file"
-           id="photoInput"
-           accept="image/*">
-  </p>
-
-  <button class="edit-btn" id="uploadPhotoBtn">
-    📸 Save Profile Photo
-  </button>
-
-  <p id="photoStatus"></p>
-</div>
- <h1>Welcome, <span id="studentName">Student</span>!</h1>
+ <h1>
+  Welcome, <span id="studentName">Student</span>!
+ </h1>
  <p>Your learning journey starts here.</p>
 </section>
 
 <h2 class="section-title">📚 My Subjects</h2>
 
 <div class="grid">
-<a class="subject" href="#"><span>📘</span><strong>English</strong><small>Learn English</small></a>
-<a class="subject" href="#"><span>📐</span><strong>Mathematics</strong><small>Explore Mathematics</small></a>
-<a class="subject" href="#"><span>⚛️</span><strong>Physics</strong><small>Discover Physics</small></a>
-<a class="subject" href="#"><span>🧪</span><strong>Chemistry</strong><small>Study Chemistry</small></a>
-<a class="subject" href="#"><span>📝</span><strong>Quiz Center</strong><small>Test your knowledge</small></a>
+
+<a class="subject" href="#">
+ <span>📘</span>
+ <strong>English</strong>
+ <small>Learn English</small>
+</a>
+
+<a class="subject" href="#">
+ <span>📐</span>
+ <strong>Mathematics</strong>
+ <small>Explore Mathematics</small>
+</a>
+
+<a class="subject" href="#">
+ <span>⚛️</span>
+ <strong>Physics</strong>
+ <small>Discover Physics</small>
+</a>
+
+<a class="subject" href="#">
+ <span>🧪</span>
+ <strong>Chemistry</strong>
+ <small>Study Chemistry</small>
+</a>
+
+<a class="subject" href="#">
+ <span>📝</span>
+ <strong>Quiz Center</strong>
+ <small>Test your knowledge</small>
+</a>
+
 </div>
 
 <section class="profile">
- <h3>👤 Student Profile</h3>
- <p>Name: <span id="profileName">Student</span></p>
- <p>Email: <span id="profileEmail"></span></p>
- <p>Class: <span id="profileClass">Not set</span></p>
- <p>About Me: <span id="profileBio">Not set</span></p>
 
- <button class="edit-btn" id="editBtn">✏️ Edit Profile</button>
+<h3>👤 Student Profile</h3>
 
- <div id="editPanel" hidden>
-  <h3>Edit Your Profile</h3>
+<div class="profile-photo-area">
 
-  <div class="form-group">
-   <label for="nameInput">Student Name</label>
-   <input id="nameInput" maxlength="60" placeholder="Enter your name">
-  </div>
+<div class="photo-placeholder" id="photoPlaceholder">
+ 👤
+</div>
 
-  <div class="form-group">
-   <label for="classInput">Class / Grade</label>
-   <input id="classInput" maxlength="40" placeholder="Example: Grade 12">
-  </div>
+<img
+ id="profilePhoto"
+ alt="Student Profile Photo"
+>
 
-  <div class="form-group">
-   <label for="bioInput">About Me</label>
-   <textarea id="bioInput" maxlength="250" placeholder="Write something about yourself"></textarea>
-  </div>
+<p>Choose your profile photo</p>
 
-  <button class="save-btn" id="saveBtn">💾 Save Profile</button>
-  <button class="cancel-btn" id="cancelBtn">Cancel</button>
-  <p id="status"></p>
- </div>
+<input
+ type="file"
+ id="photoInput"
+ accept="image/jpeg,image/png,image/webp"
+>
+
+<button class="edit-btn" id="uploadPhotoBtn">
+ 📸 Save Profile Photo
+</button>
+
+<p id="photoStatus"></p>
+
+</div>
+
+<hr style="border:0;border-top:1px solid #293d60">
+
+<p>Name: <span id="profileName">Student</span></p>
+
+<p>Email: <span id="profileEmail"></span></p>
+
+<p>Class: <span id="profileClass">Not set</span></p>
+
+<p>About Me: <span id="profileBio">Not set</span></p>
+
+<button class="edit-btn" id="editBtn">
+ ✏️ Edit Profile
+</button>
+
+<div id="editPanel" hidden>
+
+<h3>Edit Your Profile</h3>
+
+<div class="form-group">
+ <label for="nameInput">Student Name</label>
+ <input
+  id="nameInput"
+  maxlength="60"
+  placeholder="Enter your name"
+ >
+</div>
+
+<div class="form-group">
+ <label for="classInput">Class / Grade</label>
+ <input
+  id="classInput"
+  maxlength="40"
+  placeholder="Example: Grade 12"
+ >
+</div>
+
+<div class="form-group">
+ <label for="bioInput">About Me</label>
+ <textarea
+  id="bioInput"
+  maxlength="250"
+  placeholder="Write something about yourself"
+ ></textarea>
+</div>
+
+<button class="save-btn" id="saveBtn">
+ 💾 Save Profile
+</button>
+
+<button class="cancel-btn" id="cancelBtn">
+ Cancel
+</button>
+
+<p id="status"></p>
+
+</div>
+
 </section>
 
 </main>
 
-<footer>© 2026 OoYiThaw PRO. All Rights Reserved.</footer>
+<footer>
+ © 2026 OoYiThaw PRO. All Rights Reserved.
+</footer>
 
 </div>
 
 <script type="module">
+
 import {
  watchAuthState,
  logoutUser,
@@ -172,108 +406,333 @@ import {
 
 import { db } from "./firebase-config.js";
 
-const loading=document.getElementById("loading");
-const dashboard=document.getElementById("dashboard");
+const $ = id => document.getElementById(id);
 
-let currentUser=null;
+const loading = $("loading");
+const dashboard = $("dashboard");
 
-const $=id=>document.getElementById(id);
+let currentUser = null;
+let currentProfile = {};
 
 function showProfile(profile,user){
- const name=profile?.name||user.displayName||"Student";
 
- $("studentName").textContent=name;
- $("profileName").textContent=name;
- $("profileEmail").textContent=user.email||"";
- $("profileClass").textContent=profile?.className||"Not set";
- $("profileBio").textContent=profile?.bio||"Not set";
+ currentProfile = profile || {};
 
- $("nameInput").value=profile?.name||user.displayName||"";
- $("classInput").value=profile?.className||"";
- $("bioInput").value=profile?.bio||"";
+ const name =
+  profile?.name ||
+  user.displayName ||
+  "Student";
+
+ $("studentName").textContent = name;
+ $("profileName").textContent = name;
+
+ $("profileEmail").textContent =
+  user.email || "";
+
+ $("profileClass").textContent =
+  profile?.className || "Not set";
+
+ $("profileBio").textContent =
+  profile?.bio || "Not set";
+
+ $("nameInput").value =
+  profile?.name || user.displayName || "";
+
+ $("classInput").value =
+  profile?.className || "";
+
+ $("bioInput").value =
+  profile?.bio || "";
+
+ if(profile?.photoData){
+
+  $("profilePhoto").src = profile.photoData;
+  $("profilePhoto").style.display = "block";
+  $("photoPlaceholder").style.display = "none";
+
+ }else{
+
+  $("profilePhoto").style.display = "none";
+  $("photoPlaceholder").style.display = "flex";
+
+ }
 }
 
-watchAuthState(async user=>{
+// LOGIN CHECK
+
+watchAuthState(async user => {
+
  if(!user){
   window.location.replace("./login.html");
   return;
  }
 
- currentUser=user;
+ currentUser = user;
 
  try{
-  const profile=await getUserProfile(user.uid);
+
+  const profile = await getUserProfile(user.uid);
+
   showProfile(profile,user);
 
-  loading.hidden=true;
-  dashboard.hidden=false;
+  loading.hidden = true;
+  dashboard.hidden = false;
+
  }catch(error){
+
   console.error(error);
-  loading.textContent="Unable to load profile. Please refresh.";
+
+  loading.textContent =
+   "Unable to load profile. Please refresh.";
+
  }
+
 });
 
+// EDIT PROFILE
+
 $("editBtn").addEventListener("click",()=>{
- $("editPanel").hidden=false;
- $("status").textContent="";
+
+ $("editPanel").hidden = false;
+ $("status").textContent = "";
+
 });
 
 $("cancelBtn").addEventListener("click",()=>{
- $("editPanel").hidden=true;
+
+ $("editPanel").hidden = true;
+
 });
 
-$("saveBtn").addEventListener("click",async()=>{
- if(!currentUser)return;
+// SAVE PROFILE
 
- const name=$("nameInput").value.trim();
- const className=$("classInput").value.trim();
- const bio=$("bioInput").value.trim();
+$("saveBtn").addEventListener("click",async()=>{
+
+ if(!currentUser) return;
+
+ const name = $("nameInput").value.trim();
+ const className = $("classInput").value.trim();
+ const bio = $("bioInput").value.trim();
 
  if(!name){
-  $("status").textContent="Please enter your name.";
+
+  $("status").textContent =
+   "Please enter your name.";
+
   return;
  }
 
- $("saveBtn").disabled=true;
- $("status").textContent="Saving your profile...";
+ $("saveBtn").disabled = true;
+ $("status").textContent = "Saving profile...";
 
  try{
+
   await setDoc(
    doc(db,"users",currentUser.uid),
    {
-    name:name,
-    className:className,
-    bio:bio
+    name,
+    className,
+    bio
    },
    {merge:true}
   );
 
-  showProfile({
-   name:name,
-   className:className,
-   bio:bio
-  },currentUser);
+  currentProfile = {
+   ...currentProfile,
+   name,
+   className,
+   bio
+  };
 
-  $("status").textContent="Profile saved successfully!";
-  $("editPanel").hidden=true;
+  showProfile(currentProfile,currentUser);
+
+  $("editPanel").hidden = true;
+
+  $("status").textContent =
+   "Profile saved successfully!";
 
  }catch(error){
+
   console.error(error);
-  $("status").textContent="Save failed: "+error.message;
+
+  $("status").textContent =
+   "Save failed: " + error.message;
+
  }finally{
-  $("saveBtn").disabled=false;
+
+  $("saveBtn").disabled = false;
+
  }
+
 });
+
+// SAVE PROFILE PHOTO
+
+$("uploadPhotoBtn").addEventListener("click",async()=>{
+
+ if(!currentUser) return;
+
+ const file = $("photoInput").files[0];
+
+ if(!file){
+
+  $("photoStatus").textContent =
+   "Please select a photo first.";
+
+  return;
+ }
+
+ const allowedTypes = [
+  "image/jpeg",
+  "image/png",
+  "image/webp"
+ ];
+
+ if(!allowedTypes.includes(file.type)){
+
+  $("photoStatus").textContent =
+   "Please select JPG, PNG or WebP image.";
+
+  return;
+ }
+
+ if(file.size > 5 * 1024 * 1024){
+
+  $("photoStatus").textContent =
+   "Please choose a photo smaller than 5 MB.";
+
+  return;
+ }
+
+ $("uploadPhotoBtn").disabled = true;
+
+ $("photoStatus").textContent =
+  "Preparing your photo...";
+
+ let objectURL = null;
+
+ try{
+
+  const image = new Image();
+
+  objectURL = URL.createObjectURL(file);
+
+  await new Promise((resolve,reject)=>{
+
+   image.onload = resolve;
+   image.onerror = reject;
+   image.src = objectURL;
+
+  });
+
+  const canvas = document.createElement("canvas");
+
+  const maxSize = 320;
+
+  const scale = Math.min(
+   1,
+   maxSize / Math.max(image.width,image.height)
+  );
+
+  canvas.width = Math.max(
+   1,
+   Math.round(image.width * scale)
+  );
+
+  canvas.height = Math.max(
+   1,
+   Math.round(image.height * scale)
+  );
+
+  const context = canvas.getContext("2d");
+
+  if(!context){
+   throw new Error("Unable to process this image.");
+  }
+
+  context.drawImage(
+   image,
+   0,
+   0,
+   canvas.width,
+   canvas.height
+  );
+
+  const photoData =
+   canvas.toDataURL("image/jpeg",0.60);
+
+  if(photoData.length > 650000){
+
+   throw new Error(
+    "Photo is still too large. Please choose another photo."
+   );
+
+  }
+
+  $("photoStatus").textContent =
+   "Saving photo...";
+
+  await setDoc(
+   doc(db,"users",currentUser.uid),
+   {
+    photoData
+   },
+   {merge:true}
+  );
+
+  currentProfile = {
+   ...currentProfile,
+   photoData
+  };
+
+  $("profilePhoto").src = photoData;
+
+  $("profilePhoto").style.display = "block";
+
+  $("photoPlaceholder").style.display = "none";
+
+  $("photoInput").value = "";
+
+  $("photoStatus").textContent =
+   "Profile photo saved successfully!";
+
+ }catch(error){
+
+  console.error(error);
+
+  $("photoStatus").textContent =
+   "Photo save failed: " + error.message;
+
+ }finally{
+
+  if(objectURL){
+   URL.revokeObjectURL(objectURL);
+  }
+
+  $("uploadPhotoBtn").disabled = false;
+
+ }
+
+});
+
+// LOGOUT
 
 $("logoutBtn").addEventListener("click",async()=>{
- const result=await logoutUser();
+
+ const result = await logoutUser();
 
  if(result.success){
+
   window.location.replace("./login.html");
+
  }else{
+
   alert("Logout failed. Please try again.");
+
  }
+
 });
+
 </script>
 
 </body>

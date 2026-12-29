@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1c">
-
 <title>OoYiThaw PRO | Student Dashboard</title>
 
 <style>
@@ -18,6 +17,8 @@ body{
  color:white;
 }
 
+[hidden]{display:none!important}
+
 header{
  padding:20px;
  display:flex;
@@ -27,7 +28,7 @@ header{
 }
 
 .brand{
- font-size:21px;
+ font-size:23px;
  font-weight:bold;
  color:#91aaff;
 }
@@ -35,9 +36,10 @@ header{
 button{
  cursor:pointer;
  border:0;
- border-radius:9px;
- padding:11px 16px;
+ border-radius:10px;
+ padding:12px 17px;
  font-weight:bold;
+ font-size:15px;
 }
 
 button:disabled{
@@ -59,63 +61,70 @@ main{
 
 .welcome{
  background:linear-gradient(135deg,#172c56,#273b75);
- padding:26px;
- border-radius:18px;
- margin-bottom:25px;
+ padding:28px;
+ border-radius:22px;
+ margin-bottom:30px;
 }
 
 .welcome h1{
- margin:0 0 10px;
- font-size:25px;
+ margin:0 0 12px;
+ font-size:30px;
 }
 
 .welcome p{
  color:#d1ddff;
  margin:0;
+ font-size:17px;
 }
 
 .section-title{
- margin:25px 0 15px;
+ margin:30px 0 18px;
 }
 
 .grid{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:14px;
+ gap:16px;
 }
 
 .subject{
  background:#111c32;
  border:1px solid #293d60;
- border-radius:15px;
- padding:20px 15px;
- min-height:135px;
+ border-radius:18px;
+ padding:22px 18px;
+ min-height:170px;
  color:white;
  text-decoration:none;
  display:flex;
  flex-direction:column;
  justify-content:center;
- gap:12px;
+ gap:14px;
+ transition:.2s;
+}
+
+.subject:active{
+ transform:scale(.97);
 }
 
 .subject span{
- font-size:28px;
+ font-size:38px;
 }
 
 .subject strong{
- font-size:16px;
+ font-size:19px;
 }
 
 .subject small{
  color:#9aaccb;
+ font-size:14px;
 }
 
 .profile{
  background:#111c32;
- padding:20px;
+ padding:22px;
  border:1px solid #293d60;
- border-radius:14px;
- margin-top:25px;
+ border-radius:18px;
+ margin-top:30px;
  color:#c5d2ed;
 }
 
@@ -130,37 +139,38 @@ main{
 
 .profile-photo-area{
  text-align:center;
- padding:12px 0 20px;
+ padding:15px 0 20px;
 }
 
 #profilePhoto{
- width:120px;
- height:120px;
+ width:135px;
+ height:135px;
  border-radius:50%;
  object-fit:cover;
- border:3px solid #526fe0;
+ border:4px solid #526fe0;
  background:#253654;
  display:none;
+ margin:auto;
 }
 
 .photo-placeholder{
- width:120px;
- height:120px;
+ width:135px;
+ height:135px;
  border-radius:50%;
- border:3px solid #526fe0;
+ border:4px solid #526fe0;
  background:#253654;
  display:flex;
  align-items:center;
  justify-content:center;
  margin:auto;
- font-size:42px;
+ font-size:48px;
 }
 
 #photoInput{
  display:block;
  width:100%;
  max-width:300px;
- margin:15px auto;
+ margin:18px auto;
  color:#c5d2ed;
 }
 
@@ -185,40 +195,39 @@ main{
 }
 
 .form-group{
- margin:14px 0;
+ margin:15px 0;
 }
 
 .form-group label{
  display:block;
- margin-bottom:7px;
+ margin-bottom:8px;
  color:#b8c8ed;
 }
 
 .form-group input,
 .form-group textarea{
  width:100%;
- padding:12px;
- border-radius:9px;
+ padding:13px;
+ border-radius:10px;
  border:1px solid #405477;
  background:#091326;
  color:white;
- font-size:15px;
+ font-size:16px;
 }
 
 .form-group textarea{
- min-height:85px;
+ min-height:90px;
  resize:vertical;
 }
 
 #editPanel{
- margin-top:18px;
+ margin-top:20px;
  border-top:1px solid #293d60;
- padding-top:15px;
+ padding-top:18px;
 }
 
-#photoStatus,
-#status{
- font-size:13px;
+#photoStatus,#status{
+ font-size:14px;
  overflow-wrap:anywhere;
 }
 
@@ -226,11 +235,22 @@ footer{
  text-align:center;
  color:#7788a8;
  padding:35px 10px;
- font-size:12px;
+ font-size:13px;
 }
 
-[hidden]{
- display:none!important;
+#loading{
+ text-align:center;
+ padding:100px 15px;
+ color:#91aaff;
+ font-size:18px;
+}
+
+@media(max-width:480px){
+ main{padding:18px}
+ .welcome{padding:23px}
+ .welcome h1{font-size:25px}
+ header{padding:17px}
+ .brand{font-size:20px}
 }
 </style>
 </head>
@@ -251,9 +271,7 @@ footer{
 <main>
 
 <section class="welcome">
- <h1>
-  Welcome, <span id="studentName">Student</span>!
- </h1>
+ <h1>Welcome, <span id="studentName">Student</span>!</h1>
  <p>Your learning journey starts here.</p>
 </section>
 
@@ -327,11 +345,8 @@ footer{
 <hr style="border:0;border-top:1px solid #293d60">
 
 <p>Name: <span id="profileName">Student</span></p>
-
 <p>Email: <span id="profileEmail"></span></p>
-
 <p>Class: <span id="profileClass">Not set</span></p>
-
 <p>About Me: <span id="profileBio">Not set</span></p>
 
 <button class="edit-btn" id="editBtn">
@@ -344,29 +359,20 @@ footer{
 
 <div class="form-group">
  <label for="nameInput">Student Name</label>
- <input
-  id="nameInput"
-  maxlength="60"
-  placeholder="Enter your name"
- >
+ <input id="nameInput" maxlength="60"
+ placeholder="Enter your name">
 </div>
 
 <div class="form-group">
  <label for="classInput">Class / Grade</label>
- <input
-  id="classInput"
-  maxlength="40"
-  placeholder="Example: Grade 12"
- >
+ <input id="classInput" maxlength="40"
+ placeholder="Example: Grade 12">
 </div>
 
 <div class="form-group">
  <label for="bioInput">About Me</label>
- <textarea
-  id="bioInput"
-  maxlength="250"
-  placeholder="Write something about yourself"
- ></textarea>
+ <textarea id="bioInput" maxlength="250"
+ placeholder="Write something about yourself"></textarea>
 </div>
 
 <button class="save-btn" id="saveBtn">
@@ -408,11 +414,11 @@ import { db } from "./firebase-config.js";
 
 const $ = id => document.getElementById(id);
 
-const loading = $("loading");
-const dashboard = $("dashboard");
-
 let currentUser = null;
 let currentProfile = {};
+let previewURL = null;
+
+// SHOW PROFILE
 
 function showProfile(profile,user){
 
@@ -425,9 +431,7 @@ function showProfile(profile,user){
 
  $("studentName").textContent = name;
  $("profileName").textContent = name;
-
- $("profileEmail").textContent =
-  user.email || "";
+ $("profileEmail").textContent = user.email || "";
 
  $("profileClass").textContent =
   profile?.className || "Not set";
@@ -475,17 +479,64 @@ watchAuthState(async user => {
 
   showProfile(profile,user);
 
-  loading.hidden = true;
-  dashboard.hidden = false;
+  $("loading").hidden = true;
+  $("dashboard").hidden = false;
 
  }catch(error){
 
   console.error(error);
 
-  loading.textContent =
+  $("loading").textContent =
    "Unable to load profile. Please refresh.";
 
  }
+
+});
+
+// PHOTO PREVIEW
+
+$("photoInput").addEventListener("change",()=>{
+
+ const file = $("photoInput").files[0];
+
+ if(!file) return;
+
+ const allowedTypes = [
+  "image/jpeg",
+  "image/png",
+  "image/webp"
+ ];
+
+ if(!allowedTypes.includes(file.type)){
+
+  $("photoStatus").textContent =
+   "Please select JPG, PNG or WebP image.";
+
+  $("photoInput").value = "";
+  return;
+ }
+
+ if(file.size > 5 * 1024 * 1024){
+
+  $("photoStatus").textContent =
+   "Please choose an image smaller than 5 MB.";
+
+  $("photoInput").value = "";
+  return;
+ }
+
+ if(previewURL){
+  URL.revokeObjectURL(previewURL);
+ }
+
+ previewURL = URL.createObjectURL(file);
+
+ $("profilePhoto").src = previewURL;
+ $("profilePhoto").style.display = "block";
+ $("photoPlaceholder").style.display = "none";
+
+ $("photoStatus").textContent =
+  "Photo preview ready! Press Save Profile Photo.";
 
 });
 
@@ -516,9 +567,7 @@ $("saveBtn").addEventListener("click",async()=>{
 
  if(!name){
 
-  $("status").textContent =
-   "Please enter your name.";
-
+  $("status").textContent = "Please enter your name.";
   return;
  }
 
@@ -529,11 +578,7 @@ $("saveBtn").addEventListener("click",async()=>{
 
   await setDoc(
    doc(db,"users",currentUser.uid),
-   {
-    name,
-    className,
-    bio
-   },
+   {name,className,bio},
    {merge:true}
   );
 
@@ -547,7 +592,6 @@ $("saveBtn").addEventListener("click",async()=>{
   showProfile(currentProfile,currentUser);
 
   $("editPanel").hidden = true;
-
   $("status").textContent =
    "Profile saved successfully!";
 
@@ -582,39 +626,19 @@ $("uploadPhotoBtn").addEventListener("click",async()=>{
   return;
  }
 
- const allowedTypes = [
-  "image/jpeg",
-  "image/png",
-  "image/webp"
- ];
-
- if(!allowedTypes.includes(file.type)){
-
-  $("photoStatus").textContent =
-   "Please select JPG, PNG or WebP image.";
-
-  return;
- }
-
- if(file.size > 5 * 1024 * 1024){
-
-  $("photoStatus").textContent =
-   "Please choose a photo smaller than 5 MB.";
-
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+  $("photoStatus").textContent = "Unsupported image format.";
   return;
  }
 
  $("uploadPhotoBtn").disabled = true;
-
- $("photoStatus").textContent =
-  "Preparing your photo...";
+ $("photoStatus").textContent = "Preparing your photo...";
 
  let objectURL = null;
 
  try{
 
   const image = new Image();
-
   objectURL = URL.createObjectURL(file);
 
   await new Promise((resolve,reject)=>{
@@ -626,23 +650,15 @@ $("uploadPhotoBtn").addEventListener("click",async()=>{
   });
 
   const canvas = document.createElement("canvas");
-
-  const maxSize = 320;
+  const maxSize = 240;
 
   const scale = Math.min(
    1,
    maxSize / Math.max(image.width,image.height)
   );
 
-  canvas.width = Math.max(
-   1,
-   Math.round(image.width * scale)
-  );
-
-  canvas.height = Math.max(
-   1,
-   Math.round(image.height * scale)
-  );
+  canvas.width = Math.max(1,Math.round(image.width*scale));
+  canvas.height = Math.max(1,Math.round(image.height*scale));
 
   const context = canvas.getContext("2d");
 
@@ -659,24 +675,17 @@ $("uploadPhotoBtn").addEventListener("click",async()=>{
   );
 
   const photoData =
-   canvas.toDataURL("image/jpeg",0.60);
+   canvas.toDataURL("image/jpeg",0.55);
 
   if(photoData.length > 650000){
-
-   throw new Error(
-    "Photo is still too large. Please choose another photo."
-   );
-
+   throw new Error("Photo is too large. Choose another photo.");
   }
 
-  $("photoStatus").textContent =
-   "Saving photo...";
+  $("photoStatus").textContent = "Saving photo...";
 
   await setDoc(
    doc(db,"users",currentUser.uid),
-   {
-    photoData
-   },
+   {photoData},
    {merge:true}
   );
 
@@ -686,9 +695,7 @@ $("uploadPhotoBtn").addEventListener("click",async()=>{
   };
 
   $("profilePhoto").src = photoData;
-
   $("profilePhoto").style.display = "block";
-
   $("photoPlaceholder").style.display = "none";
 
   $("photoInput").value = "";
@@ -719,15 +726,24 @@ $("uploadPhotoBtn").addEventListener("click",async()=>{
 
 $("logoutBtn").addEventListener("click",async()=>{
 
- const result = await logoutUser();
+ $("logoutBtn").disabled = true;
 
- if(result.success){
+ try{
 
-  window.location.replace("./login.html");
+  const result = await logoutUser();
 
- }else{
+  if(result.success){
+   window.location.replace("./login.html");
+  }else{
+   alert("Logout failed. Please try again.");
+   $("logoutBtn").disabled = false;
+  }
 
-  alert("Logout failed. Please try again.");
+ }catch(error){
+
+  console.error(error);
+  alert("Logout failed.");
+  $("logoutBtn").disabled = false;
 
  }
 

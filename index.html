@@ -85,6 +85,26 @@ footer{text-align:center;color:#7788a8;padding:35px 10px;font-size:12px}
 <main>
 
 <section class="welcome">
+ <div class="photo-area">
+  <img id="profilePhoto"
+       alt="Student Profile"
+       style="width:110px;height:110px;
+       border-radius:50%;object-fit:cover;
+       border:3px solid #526fe0;
+       background:#253654;">
+
+  <p>
+    <input type="file"
+           id="photoInput"
+           accept="image/*">
+  </p>
+
+  <button class="edit-btn" id="uploadPhotoBtn">
+    📸 Save Profile Photo
+  </button>
+
+  <p id="photoStatus"></p>
+</div>
  <h1>Welcome, <span id="studentName">Student</span>!</h1>
  <p>Your learning journey starts here.</p>
 </section>

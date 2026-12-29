@@ -1,19 +1,205 @@
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>OoYiThaw PRO | Student Dashboard</title>
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAQ7k9WDF4NXBEMVQjjDbFAV6Z2AAd_Kng",
-  authDomain: "oo-yi-thaw---pro.firebaseapp.com",
-  projectId: "oo-yi-thaw---pro",
-  storageBucket: "oo-yi-thaw---pro.firebasestorage.app",
-  messagingSenderId: "780027727830",
-  appId: "1:780027727830:web:1c4e83eaba9d9d27d11e77",
-  measurementId: "G-PCMCB9NYHY"
-};
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d1c;
+ color:white;
+}
+header{
+ padding:20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #263653;
+}
+.brand{font-size:21px;font-weight:bold;color:#91aaff}
+.logout{
+ background:#253654;color:white;
+ border:1px solid #41577b;
+ padding:10px 16px;border-radius:9px;
+}
+main{max-width:1000px;margin:auto;padding:22px}
+.welcome{
+ background:linear-gradient(135deg,#172c56,#273b75);
+ padding:26px;border-radius:18px;
+ margin-bottom:25px;
+}
+.welcome h1{margin:0 0 10px;font-size:25px}
+.welcome p{color:#d1ddff;margin:0}
+.section-title{margin:25px 0 15px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:14px;
+}
+.subject{
+ background:#111c32;
+ border:1px solid #293d60;
+ border-radius:15px;
+ padding:20px 15px;
+ min-height:135px;
+ color:white;
+ text-decoration:none;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ gap:12px;
+ transition:.2s;
+}
+.subject:active{background:#263e6b}
+.subject span{font-size:28px}
+.subject strong{font-size:16px}
+.subject small{color:#9aaccb}
+.profile{
+ background:#111c32;
+ padding:18px;
+ border:1px solid #293d60;
+ border-radius:14px;
+ margin-top:25px;
+ color:#c5d2ed;
+}
+#loading{
+ text-align:center;
+ padding:100px 20px;
+ color:#b8c8ed;
+}
+footer{
+ text-align:center;
+ color:#7788a8;
+ padding:35px 10px;
+ font-size:12px;
+}
+</style>
+</head>
 
-const app = initializeApp(firebaseConfig);
+<body>
 
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+<div id="loading">Checking your account...</div>
+
+<div id="dashboard" hidden>
+
+<header>
+ <div class="brand">OoYiThaw PRO</div>
+ <button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<main>
+
+<section class="welcome">
+ <h1>Welcome, <span id="studentName">Student</span>!</h1>
+ <p>Your learning journey starts here.</p>
+</section>
+
+<h2 class="section-title">📚 My Subjects</h2>
+
+<div class="grid">
+
+<a class="subject" href="#">
+ <span>📘</span>
+ <strong>English</strong>
+ <small>Learn English</small>
+</a>
+
+<a class="subject" href="#">
+ <span>📐</span>
+ <strong>Mathematics</strong>
+ <small>Explore Mathematics</small>
+</a>
+
+<a class="subject" href="#">
+ <span>⚛️</span>
+ <strong>Physics</strong>
+ <small>Discover Physics</small>
+</a>
+
+<a class="subject" href="#">
+ <span>🧪</span>
+ <strong>Chemistry</strong>
+ <small>Study Chemistry</small>
+</a>
+
+<a class="subject" href="#">
+ <span>📝</span>
+ <strong>Quiz Center</strong>
+ <small>Test your knowledge</small>
+</a>
+
+</div>
+
+<section class="profile">
+ <h3>👤 Student Profile</h3>
+ <p>Name: <span id="profileName">Student</span></p>
+ <p>Email: <span id="profileEmail"></span></p>
+ <p>Account: Student</p>
+</section>
+
+</main>
+
+<footer>
+© 2026 OoYiThaw PRO. All Rights Reserved.
+</footer>
+
+</div>
+
+<script type="module">
+import {
+ watchAuthState,
+ logoutUser,
+ getUserProfile
+} from "./auth.js";
+
+const loading = document.getElementById("loading");
+const dashboard = document.getElementById("dashboard");
+
+watchAuthState(async (user) => {
+
+ if (!user) {
+   window.location.replace("./login.html");
+   return;
+ }
+
+ try {
+   const profile = await getUserProfile(user.uid);
+
+   const name =
+     profile?.name ||
+     user.displayName ||
+     "Student";
+
+   document.getElementById("studentName").textContent = name;
+   document.getElementById("profileName").textContent = name;
+   document.getElementById("profileEmail").textContent = user.email || "";
+
+   loading.hidden = true;
+   dashboard.hidden = false;
+
+ } catch (error) {
+   loading.textContent = "Unable to load your profile. Please try again.";
+   console.error(error);
+ }
+
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+ const result = await logoutUser();
+
+ if (result.success) {
+   window.location.replace("./login.html");
+ } else {
+   alert("Logout failed. Please try again.");
+ }
+});
+</script>
+
+</body>
+</html>

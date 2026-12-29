@@ -6,340 +6,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1c">
 <title>OoYiThaw PRO | Student Dashboard</title>
-
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#080d1c;
- color:white;
-}
-
+body{margin:0;font-family:Arial,sans-serif;background:#080d1c;color:white}
 [hidden]{display:none!important}
-
-header{
- padding:20px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- border-bottom:1px solid #263653;
-}
-
-.brand{
- font-size:23px;
- font-weight:bold;
- color:#91aaff;
-}
-
-button{
- cursor:pointer;
- border:0;
- border-radius:10px;
- padding:12px 17px;
- font-weight:bold;
- font-size:15px;
-}
-
-button:disabled{
- opacity:.6;
- cursor:not-allowed;
-}
-
-.logout{
- background:#253654;
- color:white;
- border:1px solid #41577b;
-}
-
-main{
- max-width:1000px;
- margin:auto;
- padding:22px;
-}
-
-.welcome{
- background:linear-gradient(135deg,#172c56,#273b75);
- padding:28px;
- border-radius:22px;
- margin-bottom:30px;
-}
-
-.welcome h1{
- margin:0 0 12px;
- font-size:30px;
-}
-
-.welcome p{
- color:#d1ddff;
- margin:0;
- font-size:17px;
-}
-
-.section-title{
- margin:30px 0 18px;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:16px;
-}
-
-.subject{
- background:#111c32;
- border:1px solid #293d60;
- border-radius:18px;
- padding:22px 18px;
- min-height:170px;
- color:white;
- text-decoration:none;
- display:flex;
- flex-direction:column;
- justify-content:center;
- gap:14px;
- transition:.2s;
-}
-
-.subject:active{
- transform:scale(.97);
-}
-
-.subject span{
- font-size:38px;
-}
-
-.subject strong{
- font-size:19px;
-}
-
-.subject small{
- color:#9aaccb;
- font-size:14px;
-}
-
-.profile{
- background:#111c32;
- padding:22px;
- border:1px solid #293d60;
- border-radius:18px;
- margin-top:30px;
- color:#c5d2ed;
-}
-
-.profile h3{
- color:white;
- margin-top:0;
-}
-
-.profile p{
- overflow-wrap:anywhere;
-}
-
-.profile-photo-area{
- text-align:center;
- padding:15px 0 20px;
-}
-
-#profilePhoto{
- width:135px;
- height:135px;
- border-radius:50%;
- object-fit:cover;
- border:4px solid #526fe0;
- background:#253654;
- display:none;
- margin:auto;
-}
-
-.photo-placeholder{
- width:135px;
- height:135px;
- border-radius:50%;
- border:4px solid #526fe0;
- background:#253654;
- display:flex;
- align-items:center;
- justify-content:center;
- margin:auto;
- font-size:48px;
-}
-
-#photoInput{
- display:block;
- width:100%;
- max-width:300px;
- margin:18px auto;
- color:#c5d2ed;
-}
-
-.edit-btn{
- background:#344d7c;
- color:white;
- margin-top:8px;
-}
-
-.save-btn{
- background:#526fe0;
- color:white;
- width:100%;
- margin-top:12px;
-}
-
-.cancel-btn{
- background:#253654;
- color:white;
- margin-top:12px;
- width:100%;
-}
-
-.form-group{
- margin:15px 0;
-}
-
-.form-group label{
- display:block;
- margin-bottom:8px;
- color:#b8c8ed;
-}
-
-.form-group input,
-.form-group textarea{
- width:100%;
- padding:13px;
- border-radius:10px;
- border:1px solid #405477;
- background:#091326;
- color:white;
- font-size:16px;
-}
-
-.form-group textarea{
- min-height:90px;
- resize:vertical;
-}
-
-#editPanel{
- margin-top:20px;
- border-top:1px solid #293d60;
- padding-top:18px;
-}
-
-#photoStatus,#status{
- font-size:14px;
- overflow-wrap:anywhere;
-}
-
-footer{
- text-align:center;
- color:#7788a8;
- padding:35px 10px;
- font-size:13px;
-}
-
-#loading{
- text-align:center;
- padding:100px 15px;
- color:#91aaff;
- font-size:18px;
-}
-
-@media(max-width:480px){
- main{padding:18px}
- .welcome{padding:23px}
- .welcome h1{font-size:25px}
- header{padding:17px}
- .brand{font-size:20px}
-}
+header{padding:20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #263653}
+.brand{font-size:23px;font-weight:bold;color:#91aaff}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 17px;font-weight:bold;font-size:15px}
+button:disabled{opacity:.6;cursor:not-allowed}
+.logout{background:#253654;color:white;border:1px solid #41577b}
+main{max-width:1000px;margin:auto;padding:22px}
+.welcome{background:linear-gradient(135deg,#172c56,#273b75);padding:28px;border-radius:22px;margin-bottom:30px}
+.welcome h1{margin:0 0 12px;font-size:30px}
+.welcome p{color:#d1ddff;margin:0;font-size:17px}
+.section-title{margin:30px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px}
+.subject{background:#111c32;border:1px solid #293d60;border-radius:18px;padding:22px 18px;min-height:170px;color:white;text-decoration:none;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.subject span{font-size:38px}
+.subject strong{font-size:19px}
+.subject small{color:#9aaccb;font-size:14px}
+.profile{background:#111c32;padding:22px;border:1px solid #293d60;border-radius:18px;margin-top:30px;color:#c5d2ed}
+.profile h3{color:white;margin-top:0}
+.profile p{overflow-wrap:anywhere}
+.profile-photo-area{text-align:center;padding:15px 0 20px}
+#profilePhoto{width:135px;height:135px;border-radius:50%;object-fit:cover;border:4px solid #526fe0;background:#253654;display:none;margin:auto}
+.photo-placeholder{width:135px;height:135px;border-radius:50%;border:4px solid #526fe0;background:#253654;display:flex;align-items:center;justify-content:center;margin:auto;font-size:48px}
+#photoInput{display:block;width:100%;max-width:300px;margin:18px auto;color:#c5d2ed}
+.edit-btn{background:#344d7c;color:white;margin-top:8px}
+.save-btn{background:#526fe0;color:white;width:100%;margin-top:12px}
+.cancel-btn{background:#253654;color:white;margin-top:12px;width:100%}
+.form-group{margin:15px 0}
+.form-group label{display:block;margin-bottom:8px;color:#b8c8ed}
+.form-group input,.form-group textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #405477;background:#091326;color:white;font-size:16px}
+.form-group textarea{min-height:90px;resize:vertical}
+#editPanel{margin-top:20px;border-top:1px solid #293d60;padding-top:18px}
+#photoStatus,#status{font-size:14px;overflow-wrap:anywhere}
+footer{text-align:center;color:#7788a8;padding:35px 10px;font-size:13px}
+#loading{text-align:center;padding:100px 15px;color:#91aaff;font-size:18px}
+@media(max-width:480px){main{padding:18px}.welcome{padding:23px}.welcome h1{font-size:25px}header{padding:17px}.brand{font-size:20px}}
 </style>
 </head>
-
 <body>
 
-<div id="loading">
- Checking your account...
-</div>
+<div id="loading">Checking your account...</div>
 
 <div id="dashboard" hidden>
-
 <header>
  <div class="brand">OoYiThaw PRO</div>
  <button class="logout" id="logoutBtn">Logout</button>
 </header>
 
 <main>
-
 <section class="welcome">
  <h1>Welcome, <span id="studentName">Student</span>!</h1>
  <p>Your learning journey starts here.</p>
 </section>
 
-<h2 class="section-title">📚 My Subjects</h2>
-
+<h2 class="section-title"> My Subjects</h2>
 <div class="grid">
-
-<a class="subject" href="#">
- <span>📘</span>
- <strong>English</strong>
- <small>Learn English</small>
-</a>
-
-<a class="subject" href="#">
- <span>📐</span>
- <strong>Mathematics</strong>
- <small>Explore Mathematics</small>
-</a>
-
-<a class="subject" href="#">
- <span>⚛️</span>
- <strong>Physics</strong>
- <small>Discover Physics</small>
-</a>
-
-<a class="subject" href="#">
- <span>🧪</span>
- <strong>Chemistry</strong>
- <small>Study Chemistry</small>
-</a>
-
-<a class="subject" href="#">
- <span>📝</span>
- <strong>Quiz Center</strong>
- <small>Test your knowledge</small>
-</a>
-
+<a class="subject" href="#"><span></span><strong>English</strong><small>Learn English</small></a>
+<a class="subject" href="#"><span></span><strong>Mathematics</strong><small>Explore Mathematics</small></a>
+<a class="subject" href="#"><span></span><strong>Physics</strong><small>Discover Physics</small></a>
+<a class="subject" href="#"><span></span><strong>Chemistry</strong><small>Study Chemistry</small></a>
+<a class="subject" href="#"><span></span><strong>Quiz Center</strong><small>Test your knowledge</small></a>
 </div>
 
 <section class="profile">
-
-<h3>👤 Student Profile</h3>
+<h3> Student Profile</h3>
 
 <div class="profile-photo-area">
-
-<div class="photo-placeholder" id="photoPlaceholder">
- 👤
-</div>
-
-<img
- id="profilePhoto"
- alt="Student Profile Photo"
->
-
+<div class="photo-placeholder" id="photoPlaceholder"></div>
+<img id="profilePhoto" alt="Student Profile Photo">
 <p>Choose your profile photo</p>
 
-<input
- type="file"
- id="photoInput"
- accept="image/jpeg,image/png,image/webp"
->
+<input type="file" id="photoInput" accept="image/*">
 
-<button class="edit-btn" id="uploadPhotoBtn">
- 📸 Save Profile Photo
-</button>
-
+<button class="edit-btn" id="uploadPhotoBtn"> Save Profile Photo</button>
 <p id="photoStatus"></p>
-
 </div>
 
 <hr style="border:0;border-top:1px solid #293d60">
@@ -349,56 +92,37 @@ footer{
 <p>Class: <span id="profileClass">Not set</span></p>
 <p>About Me: <span id="profileBio">Not set</span></p>
 
-<button class="edit-btn" id="editBtn">
- ✏️ Edit Profile
-</button>
+<button class="edit-btn" id="editBtn"> Edit Profile</button>
 
 <div id="editPanel" hidden>
-
 <h3>Edit Your Profile</h3>
 
 <div class="form-group">
- <label for="nameInput">Student Name</label>
- <input id="nameInput" maxlength="60"
- placeholder="Enter your name">
+<label for="nameInput">Student Name</label>
+<input id="nameInput" maxlength="60" placeholder="Enter your name">
 </div>
 
 <div class="form-group">
- <label for="classInput">Class / Grade</label>
- <input id="classInput" maxlength="40"
- placeholder="Example: Grade 12">
+<label for="classInput">Class / Grade</label>
+<input id="classInput" maxlength="40" placeholder="Example: Grade 12">
 </div>
 
 <div class="form-group">
- <label for="bioInput">About Me</label>
- <textarea id="bioInput" maxlength="250"
- placeholder="Write something about yourself"></textarea>
+<label for="bioInput">About Me</label>
+<textarea id="bioInput" maxlength="250" placeholder="Write something about yourself"></textarea>
 </div>
 
-<button class="save-btn" id="saveBtn">
- 💾 Save Profile
-</button>
-
-<button class="cancel-btn" id="cancelBtn">
- Cancel
-</button>
-
+<button class="save-btn" id="saveBtn"> Save Profile</button>
+<button class="cancel-btn" id="cancelBtn">Cancel</button>
 <p id="status"></p>
-
 </div>
-
 </section>
-
 </main>
 
-<footer>
- © 2026 OoYiThaw PRO. All Rights Reserved.
-</footer>
-
+<footer> 2026 OoYiThaw PRO. All Rights Reserved.</footer>
 </div>
 
 <script type="module">
-
 import {
  watchAuthState,
  logoutUser,
@@ -413,59 +137,35 @@ import {
 import { db } from "./firebase-config.js";
 
 const $ = id => document.getElementById(id);
-
 let currentUser = null;
 let currentProfile = {};
 let previewURL = null;
 
-// SHOW PROFILE
-
 function showProfile(profile,user){
-
  currentProfile = profile || {};
-
- const name =
-  profile?.name ||
-  user.displayName ||
-  "Student";
+ const name = profile?.name || user.displayName || "Student";
 
  $("studentName").textContent = name;
  $("profileName").textContent = name;
  $("profileEmail").textContent = user.email || "";
+ $("profileClass").textContent = profile?.className || "Not set";
+ $("profileBio").textContent = profile?.bio || "Not set";
 
- $("profileClass").textContent =
-  profile?.className || "Not set";
-
- $("profileBio").textContent =
-  profile?.bio || "Not set";
-
- $("nameInput").value =
-  profile?.name || user.displayName || "";
-
- $("classInput").value =
-  profile?.className || "";
-
- $("bioInput").value =
-  profile?.bio || "";
+ $("nameInput").value = profile?.name || user.displayName || "";
+ $("classInput").value = profile?.className || "";
+ $("bioInput").value = profile?.bio || "";
 
  if(profile?.photoData){
-
   $("profilePhoto").src = profile.photoData;
   $("profilePhoto").style.display = "block";
   $("photoPlaceholder").style.display = "none";
-
  }else{
-
   $("profilePhoto").style.display = "none";
   $("photoPlaceholder").style.display = "flex";
-
  }
 }
 
-// LOGIN CHECK
-
-watchAuthState(async user => {
-
+watchAuthState(async user=>{
  if(!user){
   window.location.replace("./login.html");
   return;
@@ -474,91 +174,67 @@ watchAuthState(async user => {
  currentUser = user;
 
  try{
-
   const profile = await getUserProfile(user.uid);
-
   showProfile(profile,user);
-
   $("loading").hidden = true;
   $("dashboard").hidden = false;
-
  }catch(error){
-
   console.error(error);
-
-  $("loading").textContent =
-   "Unable to load profile. Please refresh.";
-
+  $("loading").textContent = "Unable to load profile. Please refresh.";
  }
-
 });
 
 // PHOTO PREVIEW
-
 $("photoInput").addEventListener("change",()=>{
-
- const file = $("photoInput").files[0];
-
+ const file = $("photoInput").files?.[0];
  if(!file) return;
 
- const allowedTypes = [
-  "image/jpeg",
-  "image/png",
-  "image/webp"
- ];
-
- if(!allowedTypes.includes(file.type)){
-
-  $("photoStatus").textContent =
-   "Please select JPG, PNG or WebP image.";
-
+ if(!file.type.startsWith("image/")){
+  $("photoStatus").textContent = "Please select an image file.";
   $("photoInput").value = "";
   return;
  }
 
- if(file.size > 5 * 1024 * 1024){
-
-  $("photoStatus").textContent =
-   "Please choose an image smaller than 5 MB.";
-
+ if(file.size > 10 * 1024 * 1024){
+  $("photoStatus").textContent = "Please choose an image smaller than 10 MB.";
   $("photoInput").value = "";
   return;
  }
 
  if(previewURL){
   URL.revokeObjectURL(previewURL);
+  previewURL = null;
  }
 
  previewURL = URL.createObjectURL(file);
 
+ $("profilePhoto").onload = ()=>{
+  $("profilePhoto").style.display = "block";
+  $("photoPlaceholder").style.display = "none";
+  $("photoStatus").textContent = "Photo preview ready! Press Save Profile Photo.";
+ };
+
+ $("profilePhoto").onerror = ()=>{
+  $("photoStatus").textContent = "This image format cannot be previewed by this browser.";
+  $("profilePhoto").style.display = "none";
+  $("photoPlaceholder").style.display = "flex";
+ };
+
  $("profilePhoto").src = previewURL;
- $("profilePhoto").style.display = "block";
- $("photoPlaceholder").style.display = "none";
-
- $("photoStatus").textContent =
-  "Photo preview ready! Press Save Profile Photo.";
-
 });
 
 // EDIT PROFILE
-
 $("editBtn").addEventListener("click",()=>{
-
  $("editPanel").hidden = false;
  $("status").textContent = "";
-
 });
 
 $("cancelBtn").addEventListener("click",()=>{
-
  $("editPanel").hidden = true;
-
 });
 
 // SAVE PROFILE
-
 $("saveBtn").addEventListener("click",async()=>{
-
  if(!currentUser) return;
 
  const name = $("nameInput").value.trim();
@@ -566,7 +242,6 @@ $("saveBtn").addEventListener("click",async()=>{
  const bio = $("bioInput").value.trim();
 
  if(!name){
-
   $("status").textContent = "Please enter your name.";
   return;
  }
@@ -575,58 +250,32 @@ $("saveBtn").addEventListener("click",async()=>{
  $("status").textContent = "Saving profile...";
 
  try{
+  await setDoc(doc(db,"users",currentUser.uid),{name,className,bio},{merge:true});
 
-  await setDoc(
-   doc(db,"users",currentUser.uid),
-   {name,className,bio},
-   {merge:true}
-  );
-
-  currentProfile = {
-   ...currentProfile,
-   name,
-   className,
-   bio
-  };
-
+  currentProfile = {...currentProfile,name,className,bio};
   showProfile(currentProfile,currentUser);
-
   $("editPanel").hidden = true;
-  $("status").textContent =
-   "Profile saved successfully!";
-
+  $("status").textContent = "Profile saved successfully!";
  }catch(error){
-
   console.error(error);
-
-  $("status").textContent =
-   "Save failed: " + error.message;
-
+  $("status").textContent = "Save failed: " + error.message;
  }finally{
-
   $("saveBtn").disabled = false;
-
  }
-
 });
 
-// SAVE PROFILE PHOTO
-
+// SAVE PHOTO
 $("uploadPhotoBtn").addEventListener("click",async()=>{
-
  if(!currentUser) return;
 
- const file = $("photoInput").files[0];
+ const file = $("photoInput").files?.[0];
 
  if(!file){
-
-  $("photoStatus").textContent =
-   "Please select a photo first.";
-
+  $("photoStatus").textContent = "Please select a photo first.";
   return;
  }
 
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+ if(!file.type.startsWith("image/")){
   $("photoStatus").textContent = "Unsupported image format.";
   return;
  }
@@ -637,45 +286,28 @@ $("uploadPhotoBtn").addEventListener("click",async()=>{
  let objectURL = null;
 
  try{
-
   const image = new Image();
   objectURL = URL.createObjectURL(file);
 
   await new Promise((resolve,reject)=>{
-
    image.onload = resolve;
-   image.onerror = reject;
+   image.onerror = ()=>reject(new Error("Browser cannot read this image format."));
    image.src = objectURL;
-
   });
 
   const canvas = document.createElement("canvas");
   const maxSize = 240;
-
-  const scale = Math.min(
-   1,
-   maxSize / Math.max(image.width,image.height)
-  );
+  const scale = Math.min(1,maxSize/Math.max(image.width,image.height));
 
   canvas.width = Math.max(1,Math.round(image.width*scale));
   canvas.height = Math.max(1,Math.round(image.height*scale));
 
   const context = canvas.getContext("2d");
+  if(!context) throw new Error("Unable to process this image.");
 
-  if(!context){
-   throw new Error("Unable to process this image.");
-  }
+  context.drawImage(image,0,0,canvas.width,canvas.height);
 
-  context.drawImage(
-   image,
-   0,
-   0,
-   canvas.width,
-   canvas.height
-  );
-
-  const photoData =
-   canvas.toDataURL("image/jpeg",0.55);
+  const photoData = canvas.toDataURL("image/jpeg",0.55);
 
   if(photoData.length > 650000){
    throw new Error("Photo is too large. Choose another photo.");
@@ -683,53 +315,30 @@ $("uploadPhotoBtn").addEventListener("click",async()=>{
 
   $("photoStatus").textContent = "Saving photo...";
 
-  await setDoc(
-   doc(db,"users",currentUser.uid),
-   {photoData},
-   {merge:true}
-  );
+  await setDoc(doc(db,"users",currentUser.uid),{photoData},{merge:true});
 
-  currentProfile = {
-   ...currentProfile,
-   photoData
-  };
+  currentProfile = {...currentProfile,photoData};
 
   $("profilePhoto").src = photoData;
   $("profilePhoto").style.display = "block";
   $("photoPlaceholder").style.display = "none";
-
   $("photoInput").value = "";
 
-  $("photoStatus").textContent =
-   "Profile photo saved successfully!";
-
+  $("photoStatus").textContent = "Profile photo saved successfully!";
  }catch(error){
-
   console.error(error);
-
-  $("photoStatus").textContent =
-   "Photo save failed: " + error.message;
-
+  $("photoStatus").textContent = "Photo save failed: " + error.message;
  }finally{
-
-  if(objectURL){
-   URL.revokeObjectURL(objectURL);
-  }
-
+  if(objectURL) URL.revokeObjectURL(objectURL);
   $("uploadPhotoBtn").disabled = false;
-
  }
-
 });
 
 // LOGOUT
-
 $("logoutBtn").addEventListener("click",async()=>{
-
  $("logoutBtn").disabled = true;
 
  try{
-
   const result = await logoutUser();
 
   if(result.success){
@@ -738,18 +347,12 @@ $("logoutBtn").addEventListener("click",async()=>{
    alert("Logout failed. Please try again.");
    $("logoutBtn").disabled = false;
   }
-
  }catch(error){
-
   console.error(error);
   alert("Logout failed.");
   $("logoutBtn").disabled = false;
-
  }
-
 });
-
 </script>
-
 </body>
 </html>

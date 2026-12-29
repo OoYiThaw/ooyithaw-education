@@ -62,7 +62,7 @@ footer{text-align:center;color:#7788a8;padding:35px 10px;font-size:13px}
  <p>Your learning journey starts here.</p>
 </section>
 
-<h2 class="section-title"> My Subjects</h2>
+<h2 class="section-title">My Subjects</h2>
 <div class="grid">
 <a class="subject" href="#"><span></span><strong>English</strong><small>Learn English</small></a>
 <a class="subject" href="#"><span></span><strong>Mathematics</strong><small>Explore Mathematics</small></a>
@@ -72,16 +72,14 @@ footer{text-align:center;color:#7788a8;padding:35px 10px;font-size:13px}
 </div>
 
 <section class="profile">
-<h3> Student Profile</h3>
+<h3>Student Profile</h3>
 
 <div class="profile-photo-area">
 <div class="photo-placeholder" id="photoPlaceholder"></div>
 <img id="profilePhoto" alt="Student Profile Photo">
 <p>Choose your profile photo</p>
-
 <input type="file" id="photoInput" accept="image/*">
-
-<button class="edit-btn" id="uploadPhotoBtn"> Save Profile Photo</button>
+<button class="edit-btn" id="uploadPhotoBtn">Save Profile Photo</button>
 <p id="photoStatus"></p>
 </div>
 
@@ -92,7 +90,7 @@ footer{text-align:center;color:#7788a8;padding:35px 10px;font-size:13px}
 <p>Class: <span id="profileClass">Not set</span></p>
 <p>About Me: <span id="profileBio">Not set</span></p>
 
-<button class="edit-btn" id="editBtn"> Edit Profile</button>
+<button class="edit-btn" id="editBtn">Edit Profile</button>
 
 <div id="editPanel" hidden>
 <h3>Edit Your Profile</h3>
@@ -112,14 +110,14 @@ footer{text-align:center;color:#7788a8;padding:35px 10px;font-size:13px}
 <textarea id="bioInput" maxlength="250" placeholder="Write something about yourself"></textarea>
 </div>
 
-<button class="save-btn" id="saveBtn"> Save Profile</button>
+<button class="save-btn" id="saveBtn">Save Profile</button>
 <button class="cancel-btn" id="cancelBtn">Cancel</button>
 <p id="status"></p>
 </div>
 </section>
 </main>
 
-<footer> 2026 OoYiThaw PRO. All Rights Reserved.</footer>
+<footer>2026 OoYiThaw PRO. All Rights Reserved.</footer>
 </div>
 
 <script type="module">
@@ -131,6 +129,7 @@ import {
 
 import {
  doc,
+ getDoc,
  setDoc
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
@@ -165,6 +164,7 @@ function showProfile(profile,user){
  }
 }
 
+// AUTHENTICATION AND ADMIN CHECK
 watchAuthState(async user=>{
  if(!user){
   window.location.replace("./login.html");
@@ -172,15 +172,27 @@ watchAuthState(async user=>{
  }
 
  currentUser = user;
+ $("loading").textContent = "Checking account permissions...";
 
  try{
+  const adminSnap = await getDoc(doc(db,"admins",user.uid));
+
+  if(adminSnap.exists()){
+   window.location.replace("./admin.html");
+   return;
+  }
+
   const profile = await getUserProfile(user.uid);
+
   showProfile(profile,user);
+
   $("loading").hidden = true;
   $("dashboard").hidden = false;
+
  }catch(error){
-  console.error(error);
-  $("loading").textContent = "Unable to load profile. Please refresh.";
+  console.error("Account verification error:",error);
+  $("loading").textContent =
+   "Unable to verify your account. Please refresh or contact the administrator.";
  }
 });
 
